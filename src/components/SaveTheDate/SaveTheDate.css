@@ -1,0 +1,207 @@
+.save-the-date-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  padding: 60px 20px;
+  background: radial-gradient(circle at top, #4a0070, #1e002e);
+  font-family: 'Playfair Display', serif;
+  color: #f8eaff;
+}
+
+/* Left photo */
+.couple-photo {
+  flex: 1;
+  max-width: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(255,255,255,0.1);
+}
+
+.couple-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+}
+
+/* Phone card */
+.phone-card {
+  flex: 1;
+  max-width: 450px; /* Bigger phone */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-frame {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 45px;
+  background: linear-gradient(145deg, #2a003f, #5a0070);
+  border: 2px solid gold;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Phone screen */
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Vignette */
+.phone-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.4) 100%);
+}
+
+/* Floating gold particles */
+.phone-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("https://i.imgur.com/9Qx7K5C.png");
+  opacity: 0.25;
+  animation: sparkle 12s linear infinite;
+}
+
+@keyframes sparkle {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-20%); }
+}
+
+/* Overlay text */
+.phone-screen .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(6px);
+  padding: 30px 20px;
+  text-align: center;
+  color: #f8eaff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.overlay h2 {
+  font-size: 28px;
+  color: gold;
+  margin-bottom: 10px;
+}
+
+.overlay .names {
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.overlay .date {
+  font-size: 22px;
+  color: #f7e98e;
+  margin-bottom: 6px;
+}
+
+.overlay .location {
+  font-size: 16px;
+  opacity: 0.85;
+  margin-bottom: 20px;
+}
+
+.overlay .note {
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.overlay .credit {
+  margin-top: 25px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+/* Language toggle button */
+.lang-toggle {
+  margin-top: 20px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid gold;
+  background: rgba(255,255,255,0.1);
+  color: gold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.lang-toggle:hover {
+  background: gold;
+  color: #2a003f;
+}
+
+/* Fade + Zoom animation */
+.fade {
+  animation: fadeIn 1.2s ease, zoomIn 8s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes zoomIn {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+/* Gold glow pulse */
+.glow {
+  animation: goldGlow 5s ease-in-out infinite;
+}
+
+@keyframes goldGlow {
+  0% { box-shadow: 0 0 20px rgba(212,175,55,0.2); }
+  50% { box-shadow: 0 0 40px rgba(212,175,55,0.6); }
+  100% { box-shadow: 0 0 20px rgba(212,175,55,0.2); }
+}
+
+/* Mobile version */
+@media (max-width: 768px) {
+  .save-the-date-showcase {
+    flex-direction: column;
+    padding: 40px 15px;
+  }
+
+  .couple-photo,
+  .phone-card {
+    max-width: 100%;
+  }
+
+  .phone-frame {
+    border-radius: 30px;
+    padding: 15px;
+  }
+
+  .phone-screen {
+    border-radius: 25px;
+  }
+
+  .overlay h2 { font-size: 24px; }
+  .overlay .names { font-size: 16px; }
+  .overlay .date { font-size: 20px; }
+  .overlay .location { font-size: 14px; }
+  .overlay .note { font-size: 13px; }
+}
